@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/FlowFuse/flow-renderer/compare/v0.6.0...v0.7.0) (2026-12-09)
+
+
+### Features
+
+* Add the schema-validator node icon and colour ([#134](https://github.com/FlowFuse/flow-renderer/issues/134)) ([d72ae4d](https://github.com/FlowFuse/flow-renderer/commit/d72ae4d07ce53013c53f75f512a498285eaa79c4))
+
 ## [0.6.0](https://github.com/FlowFuse/flow-renderer/compare/v0.5.1...v0.6.0) (2026-10-06)
 
 
