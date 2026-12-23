@@ -2794,7 +2794,7 @@ const FlowRenderer = function () {
             if (node.complete === true || node.complete === 'true') {
                 return (node.name || 'msg') + suffix
             } else {
-                return (node.name || 'msg.' + ((!node.complete || node.complete === 'false') ? 'payload' : this.complete)) + suffix
+                return (node.name || 'msg.' + ((!node.complete || node.complete === 'false') ? 'payload' : node.complete)) + suffix
             }
         }
         if (node.type && node.type.startsWith('ui-')) {
