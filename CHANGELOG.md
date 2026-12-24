@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1](https://github.com/FlowFuse/flow-renderer/compare/v0.7.0...v0.7.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* Fix debug label generation ([#138](https://github.com/FlowFuse/flow-renderer/issues/138)) ([9804243](https://github.com/FlowFuse/flow-renderer/commit/9804243552a0873d6bbf33ee2c1f80b49c2cf22d))
+* Show the label of dashboard nodes instead of their type ([#143](https://github.com/FlowFuse/flow-renderer/issues/143)) ([dfe73f2](https://github.com/FlowFuse/flow-renderer/commit/dfe73f2cd72ed513d1673ccdeb8855c925880719))
+* Skip nodes without a position when rendering a flow ([#142](https://github.com/FlowFuse/flow-renderer/issues/142)) ([be5899f](https://github.com/FlowFuse/flow-renderer/commit/be5899f917f36f04112d313f009d2fd9c46f1eb3))
+
 ## [0.7.0](https://github.com/FlowFuse/flow-renderer/compare/v0.6.0...v0.7.0) (2026-12-09)
 
 
