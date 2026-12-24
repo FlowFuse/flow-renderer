@@ -2797,12 +2797,16 @@ const FlowRenderer = function () {
                 return (node.name || 'msg.' + ((!node.complete || node.complete === 'false') ? 'payload' : node.complete)) + suffix
             }
         }
-        if (node.type && node.type.startsWith('ui-')) {
-            // dashboard 2 node
-            betterCandidate = node.type.replace(/^ui-/, '')
-        } else if (node.type && node.type.startsWith('ui_')) {
-            // dashboard 1 node
-            betterCandidate = node.type.replace(/^ui_/, '')
+        if (node.type && (node.type.startsWith('ui-') || node.type.startsWith('ui_'))) {
+            // dashboard 1 (ui_) or dashboard 2 (ui-) node: use its label (or title,
+            // for gauges) unless it contains a {{template}}, otherwise its type
+            // without the prefix. This matches the dashboards' own label functions.
+            const isGauge = node.type === 'ui_gauge' || node.type === 'ui-gauge'
+            const uiLabel = isGauge ? node.title : node.label
+            if (typeof uiLabel === 'string' && uiLabel && !uiLabel.includes('{{')) {
+                return uiLabel
+            }
+            betterCandidate = node.type.replace(/^ui[-_]/, '')
         }
         if (betterCandidate && betterCandidate.length <= 32) {
             return betterCandidate
