@@ -17,6 +17,9 @@ vendor/
 *.bak
 *.swp
 
+# Build output
+index.min.js
+
 # Temporary files
 *.tmp
 *.temp

@@ -4,9 +4,8 @@
     "description": "Node-RED flow renderer",
     "main": "index.js",
     "scripts": {
-        "demo": "npx http-server -p 8080 -c-1 -o demo.html",
-        "build": "npx terser index.js --compress --mangle --output index.min.js",
-        "publish": "npm run build && npm publish",
+        "demo": "npm run build && npx http-server -p 8080 -c-1 -o demo.html",
+        "build": "terser index.js --compress --mangle --output index.min.js",
         "test": "echo \"Error: no test specified\" && exit 1",
         "lint": "eslint index.js"
     },
@@ -46,6 +45,7 @@
         "eslint-plugin-import": "^2.32.0",
         "eslint-plugin-n": "^16.6.2",
         "eslint-plugin-no-only-tests": "^3.3.0",
-        "eslint-plugin-promise": "^6.6.0"
+        "eslint-plugin-promise": "^6.6.0",
+        "terser": "^5.51.4"
     }
 }
