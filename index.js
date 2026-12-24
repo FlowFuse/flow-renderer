@@ -876,6 +876,17 @@ const FlowRenderer = function () {
         return Math.min(Math.max(val, min), max)
     }
 
+    /**
+     * Check whether a node has a usable position on the workspace.
+     * Config nodes scoped to a flow have a `z` property but no `x`/`y`
+     * and must not be drawn.
+     * @param {Object} node - the node to check
+     * @returns {boolean} true if the node has finite numeric `x` and `y` values
+     */
+    function hasPosition (node) {
+        return Number.isFinite(parseFloat(node.x)) && Number.isFinite(parseFloat(node.y))
+    }
+
     function hasScrollbars (container) {
         const hasHorizontalScrollbar = container.scrollWidth > container.clientWidth
         const hasVerticalScrollbar = container.scrollHeight > container.clientHeight
@@ -1038,7 +1049,7 @@ const FlowRenderer = function () {
         let maxX = 0
         let maxY = 0
         const flowId = renderOpts.flowId
-        const flowNodes = flow.filter((node) => node.type !== 'tab' && node.type !== 'subflow' && node.z === flowId)
+        const flowNodes = flow.filter((node) => node.type !== 'tab' && node.type !== 'subflow' && node.z === flowId && hasPosition(node))
         if (flowNodes.length === 0) {
             return { scale: 1, scrollX: 0, scrollY: 0 }
         }
@@ -3944,6 +3955,10 @@ const FlowRenderer = function () {
         * For the sack of sanity, compute the top-left corner (x,y) and add it to the node. We also add the bounding-box so we have the width.
         */
         flow.forEach(function (obj) {
+            if (obj.z === flowId && obj.type !== 'tab' && obj.type !== 'subflow' && !hasPosition(obj)) {
+                // skip nodes without a position, such as config nodes scoped to this flow
+                return
+            }
             if (obj.z === flowId || obj.id === flowId /* this is a subflow or tab */) {
                 // get node dimensions
                 const dimensions = getNodeDimensions(obj)
