@@ -13,11 +13,9 @@ npm install @flowfuse/flow-renderer
 
 All client-side code is in the `index.js` file for easy inclusion in a web page.
 
-Run `npm run demo` to test the flow renderer in a browser.
+Run `npm run demo` to test the flow renderer in a browser. This builds `index.min.js` first, as some of the demos use it.
 
-Run `npm run build` to build a minimised version of the flow renderer. This will output the file `index.min.js`.
-
-IMPORTANT: The minified version of the flow renderer should be built before committing changes to the repository.
+Run `npm run build` to build a minimised version of the flow renderer. This will output the file `index.min.js`, which is not committed to the repository; it is built when a release is published.
 
 ## Usage
 
@@ -161,6 +159,9 @@ This project owes a huge thanks to Gerrit Riessen for his original works on [nod
 ## Release process
 
 In this project, the [Release Please](https://github.com/googleapis/release-please) is used to automatically determine the next release version based on the commit messages in the codebase.
+
+When the release PR is merged a new release is published. The release process runs the
+build task to generate the published `index.min.js` file from `index.js`.
 
 By using the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), the project adheres to a standardized format for commit messages, which `Release Please` uses to determine whether the next release should be a major, minor, or patch release.
 
