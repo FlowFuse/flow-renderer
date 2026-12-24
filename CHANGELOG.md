@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.2](https://github.com/FlowFuse/flow-renderer/compare/v0.7.1...v0.7.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* Build index.min.js before publishing ([#144](https://github.com/FlowFuse/flow-renderer/issues/144)) ([fd5fccf](https://github.com/FlowFuse/flow-renderer/commit/fd5fccfaaed1503a11f6bddbae5b2519d2f196de))
+
 ## [0.7.1](https://github.com/FlowFuse/flow-renderer/compare/v0.7.0...v0.7.1) (2026-12-24)
 
 
